@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="modulepreload" href="assets/vendor/three.module.min.js" />
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
 </head>
 <body class="page-index">
@@ -43,6 +42,7 @@
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="experience.html">View experience</a>
+            <a class="btn btn-ghost" href="projects.html">View projects</a>
             <a class="btn btn-ghost" href="contact.html">Contact me</a>
           </div>
         </div>
@@ -71,7 +71,7 @@
         <ol class="wrap">
           <li><a href="about.html"><span class="p">P2</span><span><span class="name">About</span><br><span class="meta">Education and skills</span></span></a></li>
           <li><a href="experience.html"><span class="p">P3</span><span><span class="name">Experience</span><br><span class="meta">5 roles, 2023 to present</span></span></a></li>
-          <li><a href="projects.html"><span class="p">P4</span><span><span class="name">Projects</span><br><span class="meta">4 projects</span></span></a></li>
+          <li><a href="projects.html"><span class="p">P4</span><span><span class="name">Projects</span><br><span class="meta">8 projects</span></span></a></li>
           <li><a href="contact.html"><span class="p">P5</span><span><span class="name">Contact</span><br><span class="meta">Email, LinkedIn, GitHub</span></span></a></li>
         </ol>
       </nav>
@@ -86,7 +86,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js" defer></script>
-  <script type="module" src="assets/js/scenes/home.js"></script>
+  <script src="assets/js/site.js" data-scene-module="./scenes/home.js" defer></script>
 </body>
 </html>

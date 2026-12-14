@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Saksham Singh</title>
-  <meta name="description" content="Selected projects in AI, human-centered design, full-stack development, accessibility, and data-driven applications." />
+  <meta name="description" content="Projects in interactive data visualization, AI, human-centered design, full-stack development, and accessibility." />
   <meta name="theme-color" content="#0e0f24" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="modulepreload" href="assets/vendor/three.module.min.js" />
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
 </head>
 <body class="page-projects">
@@ -33,7 +32,8 @@
       <div class="wrap">
         <div class="stage-copy">
           <h1 class="page-title">Projects</h1>
-          <p class="intro">Selected projects focused on AI, human-centered design, full-stack development, accessibility, and data-driven applications.</p>
+          <p class="intro">From global trade and aviation networks to electric vehicles, AI, and human-centered applications. Explore the work, findings, and source code.</p>
+          <div class="actions project-jump"><a class="btn btn-primary" href="#content">Browse projects</a></div>
         </div>
       </div>
       <div class="drag-hint" aria-hidden="true">
@@ -44,6 +44,8 @@
 
     <section id="content" class="section">
       <div class="wrap">
+        <h2>Selected work</h2>
+        <p class="project-intro">Interactive data stories, research-driven design, and practical applications.</p>
         <div class="projects">
           <article class="project" data-tilt>
             <span class="status">In progress</span>
@@ -61,6 +63,57 @@
 
           <article class="project" data-tilt>
             <div class="num" aria-hidden="true">02</div>
+            <h3>The Chip Web</h3>
+            <p class="desc">An interactive visual analysis of global semiconductor trade from 1995 to 2024, built as a five-person CS 439 data visualization project at Purdue.</p>
+            <ul class="points">
+              <li>Analyzes bilateral trade using CEPII BACI data, separating integrated circuits (HS 8542) from other semiconductor devices (HS 8541).</li>
+              <li>Links an interactive trade map, timeline, supplier dependency view, and concentration scatterplot to explore how trade relationships changed.</li>
+              <li>Led the data pipeline, metrics, and presentation pages; computed supplier shares and HHI concentration measures.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>JavaScript</li><li>D3.js</li><li>Data Visualization</li><li>BACI</li><li>Network Analysis</li></ul>
+            <div class="project-links">
+              <a class="btn btn-primary" href="https://saakshhh.github.io/chip-web/" aria-label="View live project: The Chip Web">Live project</a>
+              <a class="btn btn-ghost" href="https://saakshhh.github.io/chip-web/explore.html" aria-label="Explore data: The Chip Web">Explore data</a>
+              <a class="btn btn-ghost" href="https://github.com/saakshhh/chip-web" target="_blank" rel="noopener" aria-label="View The Chip Web on GitHub">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project" data-tilt>
+            <div class="num" aria-hidden="true">03</div>
+            <h3>Flight Network: Four Flights from Almost Anywhere</h3>
+            <p class="desc">A data-driven exploration of the world's air routes, examining connectivity, major hubs, and the airports that keep the network together.</p>
+            <ul class="points">
+              <li>Analyzed 3,419 airports, 19,239 nonstop routes, and 501 airlines.</li>
+              <li>Found that connected airports are separated by an average of 4.1 flights, with the top 5% of airports touching 70% of routes.</li>
+              <li>Built an interactive story and network explorer to communicate connectivity and vulnerability beyond simple airport rankings.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>pandas</li><li>NetworkX</li><li>Matplotlib</li><li>PyQt</li><li>D3.js</li></ul>
+            <div class="project-links">
+              <a class="btn btn-primary" href="https://saakshhh.github.io/flight-network/" aria-label="View live project: Flight Network: Four Flights from Almost Anywhere">Live project</a>
+              <a class="btn btn-ghost" href="https://saakshhh.github.io/flight-network/explore.html" aria-label="Explore data: Flight Network: Four Flights from Almost Anywhere">Explore data</a>
+              <a class="btn btn-ghost" href="https://github.com/saakshhh/flight-network" target="_blank" rel="noopener" aria-label="View Flight Network: Four Flights from Almost Anywhere on GitHub">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project" data-tilt>
+            <div class="num" aria-hidden="true">04</div>
+            <h3>What Makes an Electric Car Efficient?</h3>
+            <p class="desc">An interactive analysis of 477 battery-electric cars from 61 brands, exploring how weight, battery size, body shape, and performance relate to energy efficiency.</p>
+            <ul class="points">
+              <li>Built reusable charts and an interactive explorer from the OpenEV dataset, keeping WLTP and EPA test cycles separate.</li>
+              <li>Used regression with 2,000 bootstrap resamples to estimate the effects of weight, body shape, and acceleration on energy use.</li>
+              <li>Found that weight, shape, and acceleration explain about half of the observed efficiency differences in the fitted model (R² = 0.51).</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>Matplotlib</li><li>Plotly</li><li>Regression</li><li>Bootstrap</li><li>Data Visualization</li></ul>
+            <div class="project-links">
+              <a class="btn btn-primary" href="https://saakshhh.github.io/ev-visualization/" aria-label="View live project: What Makes an Electric Car Efficient?">Live project</a>
+              <a class="btn btn-ghost" href="https://saakshhh.github.io/ev-visualization/explore.html" aria-label="Explore data: What Makes an Electric Car Efficient?">Explore data</a>
+              <a class="btn btn-ghost" href="https://github.com/saakshhh/ev-visualization" target="_blank" rel="noopener" aria-label="View What Makes an Electric Car Efficient? on GitHub">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project" data-tilt>
+            <div class="num" aria-hidden="true">05</div>
             <h3>Sentiment Analysis Platform</h3>
             <p class="desc">A full-stack market sentiment platform that fetches financial news, applies FinBERT-based sentiment analysis, and visualizes daily sentiment trends through an interactive dashboard.</p>
             <ul class="points">
@@ -76,7 +129,7 @@
           </article>
 
           <article class="project" data-tilt>
-            <div class="num" aria-hidden="true">03</div>
+            <div class="num" aria-hidden="true">06</div>
             <h3>Campus Event Management System</h3>
             <p class="desc">A deployed full-stack campus event platform where students discover events, manage RSVPs, and leave feedback, while club admins create events and analyze attendance.</p>
             <ul class="points">
@@ -92,7 +145,7 @@
           </article>
 
           <article class="project" data-tilt>
-            <div class="num" aria-hidden="true">04</div>
+            <div class="num" aria-hidden="true">07</div>
             <h3>AI-Nable / Snap Study</h3>
             <p class="desc">An AI-powered learning platform that turns complex materials into accessible, personalized experiences for neurodiverse students using multimodal AWS AI services.</p>
             <ul class="points">
@@ -105,6 +158,19 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
               View on GitHub
             </a>
+          </article>
+          <article class="project" data-tilt>
+            <div class="num" aria-hidden="true">08</div>
+            <h3>Study Hours Tracker</h3>
+            <p class="desc">A lightweight command-line tool for recording study sessions and understanding how time is distributed across courses.</p>
+            <ul class="points">
+              <li>Records course, date, and duration with input validation and local CSV persistence.</li>
+              <li>Generates weekly totals, course-level summaries, and text-based comparison charts.</li>
+            </ul>
+            <ul class="chips"><li>Java</li><li>CSV</li><li>Command-line Tools</li></ul>
+            <div class="project-links">
+              <a class="btn btn-ghost" href="https://github.com/saakshhh/study-hours-tracker" target="_blank" rel="noopener" aria-label="View Study Hours Tracker on GitHub">View on GitHub</a>
+            </div>
           </article>
         </div>
 
@@ -128,7 +194,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js" defer></script>
-  <script type="module" src="assets/js/scenes/projects.js"></script>
+  <script src="assets/js/site.js" data-scene-module="./scenes/projects.js" defer></script>
 </body>
 </html>

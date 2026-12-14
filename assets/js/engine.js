@@ -32,12 +32,13 @@ export function createStage({
   if (background !== null) scene.background = new THREE.Color(background);
   const camera = new THREE.PerspectiveCamera(fov, 1, near, far);
 
-  let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+  const compact = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+  let dpr = Math.min(window.devicePixelRatio || 1, maxDpr, compact ? 1 : 1.5);
   renderer.setPixelRatio(dpr);
 
   let composer = null, bloomPass = null;
   if (bloom) {
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: compact ? 0 : 2 });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     bloomPass = new UnrealBloomPass(new THREE.Vector2(4, 4), bloom.strength, bloom.radius, bloom.threshold);
@@ -84,7 +85,7 @@ export function createStage({
     camera.aspect = w / h;
     if (stage.onResize) stage.onResize(stage);
     camera.updateProjectionMatrix();
-    if (!running) renderOnce();
+    if (ready && !running && visible && !document.hidden) renderOnce();
   }
 
   function draw() {
@@ -96,8 +97,9 @@ export function createStage({
   }
 
   /* ── loop with adaptive quality ── */
-  let running = false, last = 0, frames = 0, slowAcc = 0;
+  let running = false, ready = false, raf = 0, last = 0, frames = 0, slowAcc = 0;
   function frame(now) {
+    raf = 0;
     if (!running) return;
     const raw = (now - last) / 1000; last = now;
     const dt = Math.min(raw, 0.05);
@@ -108,30 +110,53 @@ export function createStage({
     input.sy += (input.my - input.sy) * Math.min(dt * 3, 1);
     if (stage.onFrame) stage.onFrame(dt, stage.time);
     draw();
-    // after warm-up, drop resolution once if the device is struggling
-    frames++;
-    if (frames > 30 && frames < 150) {
-      slowAcc += raw;
-      if (frames === 149 && slowAcc / 119 > 0.034 && dpr > 1) {
-        dpr = 1; renderer.setPixelRatio(1); if (composer) composer.setPixelRatio(1); resize();
+    // Recheck performance periodically, not just during the initial warm-up.
+    if (++frames > 30) slowAcc += raw;
+    if (frames === 150) {
+      if (slowAcc / 120 > 0.028 && dpr > 0.75) {
+        dpr = Math.max(0.75, dpr * 0.8);
+        renderer.setPixelRatio(dpr);
+        if (composer) composer.setPixelRatio(dpr);
+        resize();
       }
+      frames = 0; slowAcc = 0;
     }
-    requestAnimationFrame(frame);
+    if (running) raf = requestAnimationFrame(frame);
   }
   function start() {
-    if (running || reduceMotion || still) return;
-    running = true; last = performance.now(); requestAnimationFrame(frame);
+    if (!ready || running || reduceMotion || still || document.hidden || !visible) return;
+    running = true; last = performance.now(); frames = 0; slowAcc = 0;
+    raf = requestAnimationFrame(frame);
   }
-  function stop() { running = false; }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
 
-  let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !document.hidden ? start() : stop(); })
-    .observe(host);
+  const rect = host.getBoundingClientRect();
+  let visible = rect.bottom > 0 && rect.top < innerHeight;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      visible && !document.hidden ? start() : stop();
+    }, { threshold: 0.01 }).observe(host);
+  }
   document.addEventListener('visibilitychange', () => (document.hidden || !visible ? stop() : start()));
-  window.addEventListener('resize', resize);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', () => { if (visible) start(); });
+  window.addEventListener('resize', resize, { passive: true });
 
   stage.resize = resize;
-  stage.start = () => { resize(); host.classList.add('ready'); start(); if (reduceMotion || still) renderOnce(); };
+  stage.start = () => {
+    if (compact) scene.traverse(o => {
+      if (o.isLight && o.shadow) o.shadow.mapSize.set(Math.min(o.shadow.mapSize.x, 1024), Math.min(o.shadow.mapSize.y, 1024));
+    });
+    ready = true;
+    resize();
+    host.classList.add('ready');
+    start();
+  };
   stage.renderAt = (t) => { stage.time = t; renderOnce(); };
   window.__stage = stage;
   stage.renderOnce = renderOnce;

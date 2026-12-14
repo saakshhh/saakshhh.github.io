@@ -16,7 +16,7 @@ if (stage) {
 
   // mirror floor under a semi-opaque, slightly rough top layer = soft glossy reflection
   const mirror = new Reflector(new THREE.CircleGeometry(40, 64), {
-    textureWidth: 1024, textureHeight: 1024, color: 0x6b6f80, clipBias: 0.003,
+    textureWidth: matchMedia('(max-width: 760px), (pointer: coarse)').matches ? 512 : 1024, textureHeight: matchMedia('(max-width: 760px), (pointer: coarse)').matches ? 512 : 1024, color: 0x6b6f80, clipBias: 0.003,
   });
   mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.002; scene.add(mirror);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.MeshStandardMaterial({

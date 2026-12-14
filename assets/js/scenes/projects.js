@@ -17,7 +17,7 @@ if (stage) {
   const H = 0.38; // axle height
 
   /* floor */
-  const mirror = new Reflector(new THREE.CircleGeometry(12, 64), { textureWidth: 1024, textureHeight: 1024, color: 0x5d6070, clipBias: 0.003 });
+  const mirror = new Reflector(new THREE.CircleGeometry(12, 64), { textureWidth: matchMedia('(max-width: 760px), (pointer: coarse)').matches ? 512 : 1024, textureHeight: matchMedia('(max-width: 760px), (pointer: coarse)').matches ? 512 : 1024, color: 0x5d6070, clipBias: 0.003 });
   mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.002; scene.add(mirror);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshStandardMaterial({ color: 0x0b0c1a, roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.82 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
