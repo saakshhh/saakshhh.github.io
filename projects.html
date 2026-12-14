@@ -68,16 +68,22 @@
           <article class="project" data-tilt>
             <div class="num" aria-hidden="true">02</div>
             <h3>The Chip Web</h3>
-            <p class="desc">An interactive visual analysis of global semiconductor trade from 1995 to 2024, built as a five-person CS 439 data visualization project at Purdue.</p>
+            <p class="desc">An interactive semiconductor trade intelligence platform examining 30 years of global trade, supplier dependencies, market concentration, and supply chain vulnerabilities. Built by a five-person CS 439 data visualization team at Purdue.</p>
             <ul class="points">
-              <li>Analyzes bilateral trade using CEPII BACI data, separating integrated circuits (HS 8542) from other semiconductor devices (HS 8541).</li>
-              <li>Links an interactive trade map, timeline, supplier dependency view, and concentration scatterplot to explore how trade relationships changed.</li>
-              <li>Led the data pipeline, metrics, and presentation pages; computed supplier shares and HHI concentration measures.</li>
+              <li>Led the Python data pipeline, transforming 437,508 bilateral trade records across 228 countries and territories (1995–2024) from CEPII's BACI database into structured datasets for interactive analysis.</li>
+              <li>Engineered country-level metrics including import and export totals, top-one and top-three supplier shares, Herfindahl–Hirschman Index (HHI), global export rankings, and weighted network connectivity.</li>
+              <li>Implemented inflation-adjusted trade comparisons in constant 2024 dollars using FRED CPI data, standardized country codes, and kept integrated circuits (HS 8542) separate from other semiconductor devices (HS 8541).</li>
+              <li>Collaborated on a coordinated D3.js explorer with an interactive trade network, animated timeline, supplier dependency charts, and concentration scatterplot, supporting country comparisons, brushing, and trade-flow filtering.</li>
+              <li>Optimized browser-ready data by retaining 155,379 trade flows across both product categories while computing country metrics from the full dataset; the top 150 integrated-circuit flows captured 93% of global trade value in 2024.</li>
+              <li>Identified a major shift in export concentration: the U.S. and Japan's combined share fell from 43% in 1995 to under 10% in 2024, while Taiwan, China, and South Korea accounted for 58% of global integrated-circuit exports in 2024.</li>
+              <li>Quantified country-specific supplier risk, finding that India's chip imports grew 14-fold since 2015 and that its three largest suppliers accounted for 87% of imports in 2024.</li>
+              <li>Owned the data integration and presentation pages, translating findings into interactive evidence charts and documenting limitations around re-exports, trade-code revisions, and the distinction between trade and production.</li>
             </ul>
-            <ul class="chips"><li>Python</li><li>JavaScript</li><li>D3.js</li><li>Data Visualization</li><li>BACI</li><li>Network Analysis</li></ul>
+            <ul class="chips"><li>Python</li><li>Data Engineering</li><li>JavaScript</li><li>D3.js</li><li>Network Analysis</li><li>Supply Chain Analytics</li><li>Data Visualization</li><li>Economic Analysis</li></ul>
             <div class="project-links">
               <a class="btn btn-primary" href="https://saakshhh.github.io/chip-web/" aria-label="View live project: The Chip Web">Live project</a>
               <a class="btn btn-ghost" href="https://saakshhh.github.io/chip-web/explore.html" aria-label="Explore data: The Chip Web">Explore data</a>
+              <a class="btn btn-ghost" href="https://saakshhh.github.io/chip-web/findings.html" aria-label="Read research findings: The Chip Web">Key findings</a>
               <a class="btn btn-ghost" href="https://github.com/saakshhh/chip-web" target="_blank" rel="noopener" aria-label="View The Chip Web on GitHub">View on GitHub</a>
             </div>
           </article>
