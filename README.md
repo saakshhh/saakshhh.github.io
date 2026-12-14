@@ -11,7 +11,7 @@ A five-page personal portfolio. Each page opens on its own real-time, physically
 | `index.html` | Intro, tools marquee, links to every page | Studio shot of a detailed F1 car on a polished floor; drag to spin it |
 | `about.html` | Background, education, skill groups | F1 steering wheel with live shift lights and dash; it steers with your cursor |
 | `experience.html` | All five roles, achievements, tools, research links | Floodlit night circuit; the car laps with a broadcast-style camera and throws sparks on the straights |
-| `projects.html` | Eight projects with details, live interactive stories, explorers and GitHub links | Exploded front corner (tyre, glowing carbon brake disc, caliper, duct, upright) |
+| `projects.html` | Eight projects with details, live interactive stories, explorers, GitHub links, and independent research | Exploded front corner (tyre, glowing carbon brake disc, caliper, duct, upright) |
 | `contact.html` | Email, copy button, LinkedIn, GitHub | Start-lights gantry: five lights, lights out, the car launches. Click to rerun |
 
 ## Structure
@@ -43,3 +43,7 @@ Then open http://localhost:8000. Add `?still` to a URL to render a single frame 
 - With "reduce motion" enabled, scenes render a single still frame and page animations are disabled.
 - If WebGL is unavailable, pages fall back to a gradient background and all content remains available.
 - Navigation is immediate without full-screen view-transition snapshots. Project demos are ordinary links, not embedded apps, so their data and scripts load only when opened.
+
+## Featured research
+
+[Beyond Reshoring: research poster (PDF)](research/semiconductor-resilience-research-poster.pdf) and [references, figure notes, and chart data](research/semiconductor-resilience-poster-references.html), presented at Purdue's Fall Undergraduate Research Expo on November 17, 2026. Linked from Home, Experience, and Projects.
